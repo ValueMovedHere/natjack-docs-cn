@@ -360,7 +360,7 @@ Conntrack 另外定义了两个状态，用于 IGNORED（IG，被忽略）与 IN
 
 通常，Conntrack 会在发送出站 SYN 时开始监控一条新的 TCP 连接。如表 4 所示，这将使其进入 SYN_SENT（SS）状态。如果收到 SYN+ACK 报文作为回复，连接将如表 5 所示进入 SYN_RECV（SR）状态。最后，当发送出站 ACK 作为回应时，连接将进入 ESTABLISHED（ES）状态。这三个报文正是 TCP 三次握手（SYN / SYN+ACK / ACK）的一部分。
 
-仔细观察表 4 可以发现，还有另一种方式可以让连接在未被观察到三次握手的情况下进入 Conntrack 的 ESTABLISHED（ES）状态：在一条**未被跟踪（untracked）**⁶ 的连接上发送出站 ACK。这属于 Conntrack 的"宽松（loose）"TCP 连接处理行为，且默认启用。这种行为的一个合理性依据是：在 NAT 表构建之前可能已经存在一条有效的 TCP 连接，例如路由器重启或网络路径发生变化的情况。回应这个 ACK 的入站报文不会被 Netfilter 过滤，因为此时用于过滤的窗口尚未建立。
+仔细观察表 4 可以发现，还有另一种方式可以让连接在未被观察到三次握手的情况下进入 Conntrack 的 ESTABLISHED（ES）状态：在一条 **未被跟踪（untracked）** ⁶ 的连接上发送出站 ACK。这属于 Conntrack 的"宽松（loose）"TCP 连接处理行为，且默认启用。这种行为的一个合理性依据是：在 NAT 表构建之前可能已经存在一条有效的 TCP 连接，例如路由器重启或网络路径发生变化的情况。回应这个 ACK 的入站报文不会被 Netfilter 过滤，因为此时用于过滤的窗口尚未建立。
 
 #### 5.4.4. 连接终止（Connection Termination）
 
